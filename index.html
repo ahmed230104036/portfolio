@@ -1,0 +1,842 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ahmed Selmy — Cybersecurity Engineer | Portfolio</title>
+  <meta name="description" content="Ahmed Selmy's 3D interactive portfolio. Cybersecurity & Network Engineer specializing in penetration testing, secure web development, and digital forensics.">
+  <meta name="keywords" content="cybersecurity, portfolio, Ahmed Selmy, penetration testing, network security, Cairo, Egypt">
+  <meta name="author" content="Ahmed Selmy">
+  
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="canonical" href="https://ahmedselmy.vercel.app/">
+
+  <!-- Open Graph / LinkedIn / Facebook Meta Tags -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://ahmedselmy.vercel.app/">
+  <meta property="og:title" content="Ahmed Selmy — Cybersecurity Engineer | Portfolio">
+  <meta property="og:description" content="Ahmed Selmy's 3D interactive portfolio. Cybersecurity & Network Engineer specializing in penetration testing, secure web development, and digital forensics.">
+  <meta property="og:image" content="https://i.imgur.com/qEwXp6W.jpeg">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ahmed Selmy — Cybersecurity Engineer | Portfolio">
+  <meta name="twitter:description" content="3D interactive portfolio. Cybersecurity & Network Engineer specializing in penetration testing, secure web development, and digital forensics.">
+  <meta name="twitter:image" content="https://i.imgur.com/qEwXp6W.jpeg">
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Structured Data / JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Ahmed Selmy",
+    "url": "https://ahmedselmy.vercel.app/",
+    "jobTitle": "Cybersecurity & Network Engineer",
+    "sameAs": [
+      "https://github.com/ahmed230104036",
+      "https://linkedin.com/in/ahmed-selmy-1ab2a52bb"
+    ],
+    "knowsAbout": ["Cybersecurity", "Penetration Testing", "Zero Trust", "Network Security", "DevSecOps", "Digital Forensics", "Python", "Linux"]
+  }
+  </script>
+</head>
+<body>
+
+  <!-- Skip to content -->
+  <a href="#hero" class="skip-link">Skip to content</a>
+
+  <!-- Scroll Progress Bar -->
+  <div class="scroll-progress" id="scroll-progress"></div>
+
+  <!-- Ambient Background Layers -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-purple" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-green" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+
+  <!-- Preloader -->
+  <div class="preloader" id="preloader">
+    <div class="preloader-glitch">&lt;A.Selmy/&gt;</div>
+    <div class="preloader-text">Initializing secure connection...</div>
+    <div class="preloader-bar-container">
+      <div class="preloader-bar" id="preloader-bar"></div>
+    </div>
+    <div class="preloader-percent" id="preloader-percent">0%</div>
+  </div>
+
+  <!-- Custom Cursor -->
+  <div class="custom-cursor" id="custom-cursor"></div>
+  <div class="cursor-follower" id="cursor-follower"></div>
+
+  <!-- 3D Background Canvas -->
+  <canvas id="three-canvas"></canvas>
+
+  <!-- Scroll to Top -->
+  <a href="#hero" class="scroll-top" id="scroll-top"><i class="fas fa-chevron-up"></i></a>
+
+  <!-- FX Controls -->
+  <div class="fx-controls" id="fx-controls">
+    <button class="fx-btn" id="sound-toggle" aria-label="Toggle UI sound" title="UI sound">
+      <i class="fas fa-volume-xmark"></i>
+    </button>
+    <button class="fx-btn" id="perf-toggle" aria-label="Toggle performance mode" title="Performance mode">
+      <i class="fas fa-bolt"></i>
+    </button>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <a href="#hero" class="nav-logo glitch-hover" data-text="<A.Selmy/>">&lt;A.Selmy<span>/&gt;</span></a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#certifications">Certs</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="assets/Ahmed_Selmy_CV.pdf" target="_blank" rel="noopener noreferrer" download="Ahmed_Selmy_CV.pdf" class="nav-cv-btn"><i class="fas fa-file-pdf"></i> Resume</a></li>
+    </ul>
+    <button class="hamburger" id="hamburger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero" id="hero">
+    <div class="hero-content">
+      <div class="hero-status">
+        <span class="hero-status-dot"></span> Available for opportunities · Open to work
+      </div>
+      <p class="hero-greeting">Hi, my name is</p>
+      <h1 class="hero-name" data-text="Ahmed Selmy">Ahmed Selmy</h1>
+      <h2 class="hero-role">
+        <span class="hero-role-prefix">&gt;_</span>
+        <span class="hero-role-rotator" id="role-rotator"></span><span class="hero-role-caret">|</span>
+      </h2>
+      <div class="terminal magnetic-tilt">
+        <div class="terminal-header">
+          <div class="terminal-dot red"></div>
+          <div class="terminal-dot yellow"></div>
+          <div class="terminal-dot green"></div>
+          <span class="terminal-title">ahmed@kali:~</span>
+        </div>
+        <div id="terminal-body"></div>
+        <div class="terminal-chips">
+          <span class="terminal-chip" data-cmd="whoami">&gt; whoami</span>
+          <span class="terminal-chip" data-cmd="skills">&gt; skills</span>
+          <span class="terminal-chip" data-cmd="projects">&gt; projects</span>
+          <span class="terminal-chip" data-cmd="cv">&gt; 📄 cv</span>
+          <span class="terminal-chip" data-cmd="contact">&gt; contact</span>
+          <span class="terminal-chip" data-cmd="clear">&gt; clear</span>
+        </div>
+      </div>
+      <p class="hero-subtitle">Cybersecurity &amp; Networking Student · Building Secure Systems · Cairo, Egypt</p>
+      <div class="hero-cta">
+        <a href="#projects" class="btn btn-primary magnetic"><i class="fas fa-shield-halved"></i> View Projects</a>
+        <a href="assets/Ahmed_Selmy_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-secondary magnetic"><i class="fas fa-file-pdf"></i> View CV</a>
+        <a href="assets/Ahmed_Selmy_CV.pdf" download="Ahmed_Selmy_CV.pdf" class="btn btn-download magnetic"><i class="fas fa-file-arrow-down"></i> Download CV</a>
+        <a href="#contact" class="btn btn-secondary magnetic"><i class="fas fa-terminal"></i> Contact</a>
+      </div>
+    </div>
+    <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+      <span class="scroll-indicator-mouse"><span class="scroll-indicator-wheel"></span></span>
+      <span class="scroll-indicator-text">scroll</span>
+    </a>
+  </section>
+
+  <!-- ========== ABOUT ========== -->
+  <section class="section" id="about">
+    <h2 class="section-title reveal"><span class="prefix">01.</span> About Me</h2>
+    <div class="section-line reveal"></div>
+    <div class="about-content-centered">
+      <div class="about-top reveal">
+        <div class="profile-avatar-wrapper">
+          <img src="assets/profile.png" alt="Ahmed Selmy" class="profile-avatar">
+        </div>
+        <div>
+          <p style="color:var(--text-secondary);font-size:1.05rem;margin-bottom:1rem;">Cybersecurity and networking student with hands-on experience in <strong style="color:var(--accent-cyan)">penetration testing</strong>, <strong style="color:var(--accent-green)">secure web development</strong>, network security, and digital forensics.</p>
+          <p style="color:var(--text-secondary);font-size:1.05rem;margin-bottom:1rem;">Passionate about building secure systems, analyzing threats, and applying security best practices in real-world environments.</p>
+          <p>
+            <i class="fas fa-graduation-cap" style="color:var(--accent-purple);margin-right:8px;"></i>
+            <strong>B.Sc. Network & Cybersecurity</strong> — El Sewedy University of Technology
+            <br>
+            <span style="color:var(--text-muted);font-size:0.9rem;margin-left:1.8rem;">GPA: 3.0 / 4.0 · Expected Graduation: July 2027</span>
+          </p>
+
+        </div>
+      </div>
+
+      <div class="about-bottom reveal">
+        <div class="stat-card">
+          <div class="stat-number" data-count="9" data-suffix="+">0</div>
+          <div class="stat-label">Projects Built</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="12" data-suffix="">0</div>
+          <div class="stat-label">Certifications</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="50" data-suffix="+">0</div>
+          <div class="stat-label">Tools & Skills</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number" data-count="3" data-suffix="">0</div>
+          <div class="stat-label">Work Experiences</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== EXPERIENCE ========== -->
+  <section class="section" id="experience">
+    <h2 class="section-title reveal"><span class="prefix">02.</span> Experience</h2>
+    <div class="section-line reveal"></div>
+    <div class="timeline">
+
+      <div class="timeline-item reveal-left">
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-role">Network Security Engineer (Intern)</span>
+            <span class="timeline-date">Aug 2025 – Sep 2025</span>
+          </div>
+          <div class="timeline-company"><i class="fas fa-building"></i> National Telecommunication Institute (NTI) — itida · Remote</div>
+          <ul class="timeline-list">
+            <li>Secured network infrastructure and analyzed vulnerabilities using Wireshark and security monitoring tools.</li>
+            <li>Performed traffic analysis and identified anomalous patterns to enhance system protections.</li>
+            <li>Contributed to incident response procedures and documentation for network security events.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-left">
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-role">IT Intern</span>
+            <span class="timeline-date">July 2024</span>
+          </div>
+          <div class="timeline-company"><i class="fas fa-building"></i> Redcon Construction · Cairo, Egypt</div>
+          <ul class="timeline-list">
+            <li>Assisted in maintaining IT infrastructure, including network configuration and troubleshooting.</li>
+            <li>Gained exposure to enterprise-level systems administration and office networking.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item reveal-left">
+        <div class="timeline-card">
+          <div class="timeline-header">
+            <span class="timeline-role">Cybersecurity Team Member (Volunteer)</span>
+            <span class="timeline-date">Dec 2023 – Mar 2024</span>
+          </div>
+          <div class="timeline-company"><i class="fas fa-users"></i> Cybersecurity Club, El Sewedy University · Cairo, Egypt</div>
+          <ul class="timeline-list">
+            <li>Organized workshops on network packet analysis using Wireshark and web security fundamentals.</li>
+            <li>Mentored junior students in Linux command-line skills and ethical hacking concepts.</li>
+            <li>Contributed to CTF preparation sessions covering OSINT, cryptography, and web exploitation.</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== PROJECTS ========== -->
+  <section class="section" id="projects">
+    <h2 class="section-title reveal"><span class="prefix">03.</span> Projects</h2>
+    <div class="section-line reveal"></div>
+
+    <!-- Featured Project -->
+    <div class="featured-project reveal-scale">
+      <div class="featured-badge"><i class="fas fa-star"></i> Featured Project</div>
+      <div class="featured-grid">
+        <div class="featured-visual">
+          <div class="featured-panel">
+            <div class="featured-panel-head">
+              <span class="fp-dot"></span> zero-trust · access control
+            </div>
+            <div class="fp-score">
+              <div class="fp-score-ring"><span>98</span><small>secure</small></div>
+              <ul class="fp-layers">
+                <li><i class="fas fa-check"></i> TOTP MFA</li>
+                <li><i class="fas fa-check"></i> FIDO2 / WebAuthn</li>
+                <li><i class="fas fa-check"></i> Behavioral biometrics</li>
+                <li><i class="fas fa-check"></i> ML anomaly detection</li>
+              </ul>
+            </div>
+            <div class="fp-bars">
+              <div class="fp-bar"><span style="--w:92%"></span></div>
+              <div class="fp-bar"><span style="--w:78%"></span></div>
+              <div class="fp-bar"><span style="--w:88%"></span></div>
+            </div>
+          </div>
+        </div>
+        <div class="featured-info">
+          <span class="featured-cat">🔒 Security · AI / ML</span>
+          <h3 class="featured-title">Zero-Trust Authentication Platform</h3>
+          <div class="featured-block">
+            <span class="featured-label">The Problem</span>
+            <p>Single-factor logins fall to phishing, credential theft, and session hijacking — a stolen password is enough to breach the whole account.</p>
+          </div>
+          <div class="featured-block">
+            <span class="featured-label">The Solution</span>
+            <p>A layered zero-trust system pairing TOTP MFA and FIDO2/WebAuthn biometrics with a behavioral-biometrics engine that profiles keystroke dynamics, plus an Isolation-Forest model flagging anomalous logins in real time.</p>
+          </div>
+          <div class="project-tags">
+            <span class="tag">Python</span>
+            <span class="tag">Flask</span>
+            <span class="tag">Scikit-Learn</span>
+            <span class="tag">FIDO2</span>
+            <span class="tag">TOTP</span>
+          </div>
+          <div class="featured-links">
+            <a href="https://github.com/ahmed230104036/Zero-Trust-Authentication-Platform" target="_blank" rel="noopener noreferrer" class="btn btn-primary magnetic"><i class="fab fa-github"></i> View on GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="filter-buttons reveal">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="security">🔒 Security</button>
+      <button class="filter-btn" data-filter="networking">🌐 Networking</button>
+      <button class="filter-btn" data-filter="webdev">💻 Web Dev</button>
+      <button class="filter-btn" data-filter="ai">🤖 AI / ML</button>
+    </div>
+    <div class="projects-grid">
+
+      <div class="project-card reveal delay-1" data-category="security">
+        <div class="project-banner banner-purple"></div>
+        <div class="project-icon">🛡️</div>
+        <h3 class="project-title">Penetration Testing & Hardening</h3>
+        <p class="project-desc">Full-scope penetration test on a Laravel app, mapping vulnerabilities to CVSS scores (OWASP Top 10). Implemented input canonicalization, RBAC enforcement, and log integrity verification.</p>
+        <div class="project-tags">
+          <span class="tag">Laravel</span>
+          <span class="tag">PHP</span>
+          <span class="tag">ELK Stack</span>
+          <span class="tag">CVSS</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/Penetration-Testing-and-Hardening-of-a-Web-Based-Threat-Monitoring-Platform" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-php"></span> PHP</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-1" data-category="security">
+        <div class="project-banner banner-green"></div>
+        <div class="project-icon">🐳</div>
+        <h3 class="project-title">Container Vulnerability Scanner</h3>
+        <p class="project-desc">Automated Docker image scanning against CVE databases using Trivy. Infrastructure provisioned with Terraform, with a web dashboard for CVE severity visualization and remediation guidance.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Docker</span>
+          <span class="tag">Terraform</span>
+          <span class="tag">Trivy</span>
+          <span class="tag">Flask</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/Container-Vulnerability-Scanner" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-python"></span> Python</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-2" data-category="networking">
+        <div class="project-banner banner-mixed"></div>
+        <div class="project-icon">🌐</div>
+        <h3 class="project-title">Campus Net Compiler</h3>
+        <p class="project-desc">Engine that translates YAML campus blueprints into Cisco IOS configurations. Features a VLSM calculator for optimal IP allocation and automated VLAN/routing config generation.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">VLSM</span>
+          <span class="tag">Jinja2</span>
+          <span class="tag">YAML</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/Campus-Net-Compiler" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-python"></span> Python</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-1" data-category="security">
+        <div class="project-banner banner-cyber"></div>
+        <div class="project-icon">🔍</div>
+        <h3 class="project-title">Digital Image Metadata Forensics</h3>
+        <p class="project-desc">Forensic tool for EXIF metadata extraction revealing camera model, GPS coordinates, and timestamps. Automated GPS-to-map rendering with interactive geolocation reports.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Pillow</span>
+          <span class="tag">Folium</span>
+          <span class="tag">Geopy</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/Digital-Image-Metadata-Extraction-Geolocation-Analysis" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-python"></span> Python</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-2" data-category="security">
+        <div class="project-banner banner-purple"></div>
+        <div class="project-icon">📋</div>
+        <h3 class="project-title">IT Resilience & Vendor Risk Assessment</h3>
+        <p class="project-desc">Security assessment covering physical controls, vendor dependencies, and BCP/DR planning. Evaluated third-party vendor risks with mitigation strategies aligned with industry frameworks.</p>
+        <div class="project-tags">
+          <span class="tag">Security Assessment</span>
+          <span class="tag">BCP/DR</span>
+          <span class="tag">HTML</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/IT-Building-Resilience-Vendor-Risk-Assessment" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-html"></span> HTML</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-1" data-category="ai">
+        <div class="project-banner banner-green"></div>
+        <div class="project-icon">🅿️</div>
+        <h3 class="project-title">Smart Parking Finder & Route Advisor</h3>
+        <p class="project-desc">AI-powered campus mobility solution that predicts parking spot availability using machine learning and finds the fastest route to your destination using pathfinding algorithms.</p>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">Machine Learning</span>
+          <span class="tag">Pathfinding</span>
+          <span class="tag">AI</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/Smart-Parking-Finder-Route-Advisor" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-python"></span> Python</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-2" data-category="networking">
+        <div class="project-banner banner-mixed"></div>
+        <div class="project-icon">📡</div>
+        <h3 class="project-title">MeshZone — Self-Healing Wireless Mesh</h3>
+        <p class="project-desc">Self-recovering mesh wireless network designed for emergency response in disaster zones. Ensures resilient communication through dynamic topology and automatic node failover.</p>
+        <div class="project-tags">
+          <span class="tag">Wireless Mesh</span>
+          <span class="tag">Network Design</span>
+          <span class="tag">Disaster Recovery</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/MeshZone-Self-HealingWirelessMeshNetwork" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-network"></span> Network</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-1" data-category="webdev">
+        <div class="project-banner banner-cyber"></div>
+        <div class="project-icon">🎓</div>
+        <h3 class="project-title">GSC Website — Google Students Club</h3>
+        <p class="project-desc">Full-stack website built for the Google Students Club at El Sewedy University. Features event management, member profiles, and club activity showcasing with PHP backend.</p>
+        <div class="project-tags">
+          <span class="tag">PHP</span>
+          <span class="tag">HTML/CSS</span>
+          <span class="tag">Web Development</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/GSCWebsite" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-php"></span> PHP</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== SKILLS ========== -->
+  <section class="section" id="skills">
+    <h2 class="section-title reveal"><span class="prefix">04.</span> Skills</h2>
+    <div class="section-line reveal"></div>
+    <div class="skills-grid">
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-code"></i> Programming Languages</div>
+        <div class="skill-items">
+          <span class="skill-badge">Python</span>
+          <span class="skill-badge">PHP</span>
+          <span class="skill-badge">JavaScript</span>
+          <span class="skill-badge">SQL</span>
+          <span class="skill-badge">Bash/Shell</span>
+          <span class="skill-badge">HTML/CSS</span>
+          <span class="skill-badge">YAML</span>
+          <span class="skill-badge">Jinja2</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-shield-halved"></i> Cybersecurity Tools</div>
+        <div class="skill-items">
+          <span class="skill-badge">Wireshark</span>
+          <span class="skill-badge">Burp Suite</span>
+          <span class="skill-badge">Nmap</span>
+          <span class="skill-badge">Metasploit</span>
+          <span class="skill-badge">Trivy</span>
+          <span class="skill-badge">OSSEC</span>
+          <span class="skill-badge">ModSecurity</span>
+          <span class="skill-badge">Autopsy</span>
+          <span class="skill-badge">FIDO2/WebAuthn</span>
+          <span class="skill-badge">TOTP</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-cubes"></i> Frameworks & Libraries</div>
+        <div class="skill-items">
+          <span class="skill-badge">Flask</span>
+          <span class="skill-badge">Laravel</span>
+          <span class="skill-badge">Django</span>
+          <span class="skill-badge">React.js</span>
+          <span class="skill-badge">Node.js</span>
+          <span class="skill-badge">Scikit-Learn</span>
+          <span class="skill-badge">Pandas</span>
+          <span class="skill-badge">Matplotlib</span>
+          <span class="skill-badge">Folium</span>
+          <span class="skill-badge">Pillow</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-chart-bar"></i> Data Science & Analytics</div>
+        <div class="skill-items">
+          <span class="skill-badge">Data Visualization</span>
+          <span class="skill-badge">Exploratory Data Analysis (EDA)</span>
+          <span class="skill-badge">Tableau</span>
+          <span class="skill-badge">Excel</span>
+          <span class="skill-badge">Data Modeling</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-cloud"></i> DevOps & Cloud</div>
+        <div class="skill-items">
+          <span class="skill-badge">Docker</span>
+          <span class="skill-badge">Terraform</span>
+          <span class="skill-badge">GitHub Actions</span>
+          <span class="skill-badge">VMware</span>
+          <span class="skill-badge">Shell Scripting</span>
+          <span class="skill-badge">CI/CD</span>
+          <span class="skill-badge">Git/GitHub</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-chart-line"></i> SIEM & Log Analysis</div>
+        <div class="skill-items">
+          <span class="skill-badge">Elasticsearch</span>
+          <span class="skill-badge">Logstash</span>
+          <span class="skill-badge">Kibana</span>
+          <span class="skill-badge">GoAccess</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-network-wired"></i> Networking</div>
+        <div class="skill-items">
+          <span class="skill-badge">Subnetting</span>
+          <span class="skill-badge">VLANs</span>
+          <span class="skill-badge">OSPF</span>
+          <span class="skill-badge">EIGRP</span>
+          <span class="skill-badge">RIP v2</span>
+          <span class="skill-badge">VLSM</span>
+          <span class="skill-badge">Cisco Packet Tracer</span>
+          <span class="skill-badge">Wireless Mesh</span>
+          <span class="skill-badge">WLAN Security</span>
+          <span class="skill-badge">Network Automation</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fab fa-linux"></i> Operating Systems</div>
+        <div class="skill-items">
+          <span class="skill-badge">Kali Linux</span>
+          <span class="skill-badge">Red Hat / RHEL</span>
+          <span class="skill-badge">Ubuntu</span>
+          <span class="skill-badge">Windows Server</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-lock"></i> Security Concepts</div>
+        <div class="skill-items">
+          <span class="skill-badge">Zero Trust</span>
+          <span class="skill-badge">OWASP Top 10</span>
+          <span class="skill-badge">CVSS</span>
+          <span class="skill-badge">Pen Testing</span>
+          <span class="skill-badge">Ethical Hacking</span>
+          <span class="skill-badge">Digital Forensics</span>
+          <span class="skill-badge">DevSecOps</span>
+          <span class="skill-badge">BCP/DR</span>
+          <span class="skill-badge">Endpoint Security</span>
+          <span class="skill-badge">HIPS</span>
+          <span class="skill-badge">IoT Security</span>
+          <span class="skill-badge">SOC / Blue Team</span>
+          <span class="skill-badge">Behavioral Biometrics</span>
+          <span class="skill-badge">Incident Response</span>
+          <span class="skill-badge">RBAC</span>
+        </div>
+      </div>
+
+      <div class="skill-category reveal">
+        <div class="skill-cat-title"><i class="fas fa-brain"></i> AI & Machine Learning</div>
+        <div class="skill-items">
+          <span class="skill-badge">Machine Learning</span>
+          <span class="skill-badge">Data Science</span>
+          <span class="skill-badge">Isolation Forest</span>
+          <span class="skill-badge">Anomaly Detection</span>
+          <span class="skill-badge">Pathfinding (A*)</span>
+          <span class="skill-badge">REST APIs</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Soft Skills (New) -->
+    <h3 class="section-title reveal" style="font-size:1.5rem; margin-top:4rem; margin-bottom:2rem; text-align:center;"><i class="fas fa-users-gear" style="color:var(--accent-purple); margin-right:10px;"></i> Soft Skills</h3>
+    <div class="soft-skills-grid reveal delay-2">
+      <div class="soft-skill-item">
+        <div class="soft-skill-icon">🧩</div>
+        <div class="soft-skill-name">Problem Solving & Analysis</div>
+      </div>
+      <div class="soft-skill-item">
+        <div class="soft-skill-icon">💬</div>
+        <div class="soft-skill-name">Communication</div>
+      </div>
+      <div class="soft-skill-item">
+        <div class="soft-skill-icon">🤝</div>
+        <div class="soft-skill-name">Teamwork & Collaboration</div>
+      </div>
+      <div class="soft-skill-item">
+        <div class="soft-skill-icon">⏱️</div>
+        <div class="soft-skill-name">Time Management</div>
+      </div>
+      <div class="soft-skill-item">
+        <div class="soft-skill-icon">📚</div>
+        <div class="soft-skill-name">Continuous Learning</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CERTIFICATIONS ========== -->
+  <section class="section" id="certifications">
+    <h2 class="section-title reveal"><span class="prefix">05.</span> Certifications</h2>
+    <div class="section-line reveal"></div>
+    <div class="certs-grid">
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Data Science Essentials with Python</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Cisco Networking Academy</div>
+        <div class="cert-date">Jul 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/in/ahmed-selmy-1ab2a52bb/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Data Analytics Essentials</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Cisco Networking Academy</div>
+        <div class="cert-date">Jul 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/in/ahmed-selmy-1ab2a52bb/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Endpoint Security</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Cisco Networking Academy</div>
+        <div class="cert-date">Jul 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/in/ahmed-selmy-1ab2a52bb/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Forward</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> McKinsey &amp; Company</div>
+        <div class="cert-date">Jun 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/in/ahmed-selmy-1ab2a52bb/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Ethical Hacker</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Cisco Networking Academy</div>
+        <div class="cert-date">Jun 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/in/ahmed-selmy-1ab2a52bb/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Networking Basics</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Cisco Networking Academy</div>
+        <div class="cert-date">Jun 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/in/ahmed-selmy-1ab2a52bb/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Introduction to IoT &amp; Digital Transformation</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Cisco Networking Academy</div>
+        <div class="cert-date">Jun 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/in/ahmed-selmy-1ab2a52bb/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">5G Basics</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Huawei ICT Academy</div>
+        <div class="cert-date">May 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/posts/ahmed-selmy-1ab2a52bb_5g-ugcPost-7456319430403280896-Nyiy" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Network Addressing &amp; Basic Troubleshooting</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Cisco Networking Academy</div>
+        <div class="cert-date">May 2026</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/posts/ahmed-selmy-1ab2a52bb_networking-cisco-cybersecurity-share-7457066221516054528-Vv4q" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">HCIA-Data Comm. Learning Course</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Huawei ICT Academy</div>
+        <div class="cert-date">Sep 2025</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/posts/ahmed-selmy-1ab2a52bb_hcia-datacom-networking-share-7378117848176676864-HDJJ" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Network Security Training Certificate</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> NTI / itida</div>
+        <div class="cert-date">Sep 2025</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/posts/ahmed-selmy-1ab2a52bb_networksecurity-cybersecurity-nti-share-7373317438211334146-dXzG" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+      <div class="cert-card reveal">
+        <div class="cert-verified"><i class="fas fa-certificate"></i></div>
+        <div class="cert-name">Introduction to Cybersecurity</div>
+        <div class="cert-issuer"><i class="fas fa-award"></i> Cisco Networking Academy</div>
+        <div class="cert-date">May 2024</div>
+        <div class="cert-overlay">
+          <a href="https://www.linkedin.com/in/ahmed-selmy-1ab2a52bb/details/certifications/" target="_blank" rel="noopener noreferrer" class="cert-view-btn" style="text-decoration: none;">View Credential</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ========== CONTACT ========== -->
+  <section class="section" id="contact">
+    <h2 class="section-title reveal"><span class="prefix">06.</span> Contact</h2>
+    <div class="section-line reveal"></div>
+    <div class="contact-content">
+      <div class="contact-text reveal">
+        <p>I'm currently looking for new opportunities in Cybersecurity and Network Engineering. Whether you have a question or just want to say hi, I'll try my best to get back to you!</p>
+        
+        <form action="https://formsubmit.co/ajax/ahmedselmy360@gmail.com" method="POST" class="contact-form" id="contact-form">
+          <input type="hidden" name="_subject" value="New Portfolio Message for Ahmed Selmy">
+          <input type="hidden" name="_captcha" value="false">
+          <input type="hidden" name="_template" value="table">
+          <div class="form-group">
+            <label for="name">&gt;_ Name</label>
+            <input type="text" id="name" name="name" class="form-control" required placeholder="Enter your name">
+          </div>
+          <div class="form-group">
+            <label for="email">&gt;_ Email</label>
+            <input type="email" id="email" name="email" class="form-control" required placeholder="Enter your email address">
+          </div>
+          <div class="form-group">
+            <label for="message">&gt;_ Message</label>
+            <textarea id="message" name="message" class="form-control" required placeholder="Write your message here..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" id="contact-submit" style="width:100%; justify-content:center;">Send Message <i class="fas fa-paper-plane" style="margin-left:8px;"></i></button>
+          <div class="form-status" id="form-status" role="status" aria-live="polite"></div>
+          <div style="text-align:center; font-size:0.85rem; color:var(--text-muted); margin-top:0.5rem;">
+            Prefer direct email? <a href="mailto:ahmedselmy360@gmail.com" style="color:var(--accent-cyan); text-decoration:underline;">ahmedselmy360@gmail.com</a>
+          </div>
+        </form>
+
+        <ul class="contact-info-list" style="margin-top: 2.5rem;">
+          <li class="contact-item copyable" data-copy="ahmedselmy360@gmail.com" title="Click to copy email">
+            <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+            <div>
+              <div class="contact-item-label">Email <span class="copy-hint"><i class="far fa-copy"></i> copy</span></div>
+              <div class="contact-item-value"><a href="mailto:ahmedselmy360@gmail.com">ahmedselmy360@gmail.com</a></div>
+            </div>
+          </li>
+          <li class="contact-item copyable" data-copy="+201110716348" title="Click to copy phone number">
+            <div class="contact-icon"><i class="fas fa-phone"></i></div>
+            <div>
+              <div class="contact-item-label">Phone <span class="copy-hint"><i class="far fa-copy"></i> copy</span></div>
+              <div class="contact-item-value"><a href="tel:+201110716348">+20 111 071 6348</a></div>
+            </div>
+          </li>
+          <li class="contact-item">
+            <div class="contact-icon"><i class="fas fa-location-dot"></i></div>
+            <div>
+              <div class="contact-item-label">Location</div>
+              <div class="contact-item-value">El Nozha, Cairo, Egypt</div>
+            </div>
+          </li>
+        </ul>
+        <div class="social-links">
+          <a href="https://github.com/ahmed230104036" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://linkedin.com/in/ahmed-selmy-1ab2a52bb" target="_blank" rel="noopener noreferrer" class="social-link" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="mailto:ahmedselmy360@gmail.com" class="social-link" aria-label="Email"><i class="fas fa-envelope"></i></a>
+        </div>
+      </div>
+      <div class="contact-visual reveal">
+        <span class="hl-purple">const</span> <span class="hl-cyan">developer</span> = {<br>
+        &nbsp;&nbsp;name: <span class="hl-green">"Ahmed Selmy"</span>,<br>
+        &nbsp;&nbsp;role: <span class="hl-green">"Cybersecurity Engineer"</span>,<br>
+        &nbsp;&nbsp;email: <span class="hl-green">"ahmedselmy360@gmail.com"</span>,<br>
+        &nbsp;&nbsp;skills: [<span class="hl-green">"PenTest"</span>, <span class="hl-green">"NetSec"</span>, <span class="hl-green">"DevSecOps"</span>],<br>
+        &nbsp;&nbsp;available: <span class="hl-purple">true</span>,<br>
+        &nbsp;&nbsp;hireable: <span class="hl-purple">true</span><br>
+        };
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <p>&lt; Built with ☕ by Ahmed Selmy © 2026 /&gt;</p>
+  </footer>
+
+  <!-- Floating Toast Notification -->
+  <div class="toast-notification" id="toast-notification" role="status" aria-live="polite">
+    <i class="fas fa-check-circle"></i> <span id="toast-message">Copied to clipboard!</span>
+  </div>
+
+  <!-- Scripts -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="js/three-scene.js"></script>
+  <script src="js/terminal.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+%-------------------------
+% Resume in Latex - Ahmed Selmy 2025/2026
+%------------------------
+
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1.19in}
+\addtolength{\topmargin}{-.7in}
+\addtolength{\textheight}{1.4in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\pdfgentounicode=1
+
+\newcommand{\resumeItem}[1]{
+  \item\small{{#1 \vspace{-2pt}}}
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.001\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    {\Huge \scshape Ahmed Selmy} \\ \vspace{1pt}
+    El Nozha, Cairo, Egypt \\ \vspace{1pt}
+    \small
+    \raisebox{-0.1\height}\faPhone\ +20\,111\,071\,6348 ~
+    \href{mailto:ahmedselmy360@gmail.com}{\raisebox{-0.2\height}\faEnvelope\ \underline{ahmedselmy360@gmail.com}} ~
+    \href{https://github.com/ahmed230104036}{\raisebox{-0.2\height}\faGithub\ \underline{GitHub}} ~
+    \href{https://linkedin.com/in/ahmed-selmy-1ab2a52bb}{\raisebox{-0.2\height}\faLinkedin\ \underline{LinkedIn}} ~
+    \href{https://ahmedselmy.vercel.app}{\raisebox{-0.2\height}\faGlobe\ \underline{Portfolio}}
+    \vspace{-8pt}
+\end{center}
+
+%-----------PROFESSIONAL SUMMARY-----------
+\section{Professional Summary}
+\noindent
+Cybersecurity and networking undergraduate with internship experience in network security engineering, penetration testing, and digital forensics. Proficient in vulnerability assessment, secure web application development, and SIEM-based threat monitoring. Skilled in implementing Zero Trust architectures, conducting OWASP Top~10 assessments, and automating security workflows using Python and DevOps tooling. Actively pursuing industry certifications and seeking entry-level opportunities in SOC analysis, penetration testing, or network security engineering.
+
+%-----------EDUCATION-----------
+\section{Education}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {El Sewedy University of Technology}{Oct 2023 -- Jul 2027 (Expected)}
+    {Bachelor of Network and Cybersecurity -- GPA: 3.0 / 4.0}{Cairo, Egypt}
+    \resumeItemListStart
+      \resumeItem{\textbf{Relevant Coursework:} Network Security, Ethical Hacking \& Penetration Testing, Digital Forensics \& Incident Response, Cryptography, Web Application Security, Computer Networks, Operating Systems, Cloud Computing, Database Management Systems}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{Zero-Trust Authentication Platform} $|$ \emph{Python, Flask, Scikit-Learn, FIDO2/WebAuthn, TOTP}}{\href{https://github.com/ahmed230104036/Zero-Trust-Authentication-Platform}{\faGithub\ GitHub}}
+    \resumeItemListStart
+      \resumeItem{Architected a multi-layered authentication system enforcing Zero Trust principles across every access request.}
+      \resumeItem{Integrated TOTP-based MFA with FIDO2/WebAuthn for phishing-resistant biometric and hardware-key authentication.}
+      \resumeItem{Engineered a behavioral biometrics engine analyzing keystroke dynamics as a continuous, passive authentication layer.}
+      \resumeItem{Trained an Isolation Forest ML model for location-based anomaly detection and adaptive risk scoring on login patterns.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Penetration Testing \& Hardening -- Web Threat Monitoring} $|$ \emph{Laravel, PHP, ELK Stack, CVSS}}{\href{https://github.com/ahmed230104036/Penetration-Testing-and-Hardening-of-a-Web-Based-Threat-Monitoring-Platform}{\faGithub\ GitHub}}
+    \resumeItemListStart
+      \resumeItem{Executed a full-scope penetration test on a Laravel application, mapping vulnerabilities to CVSS scores aligned with OWASP Top~10.}
+      \resumeItem{Hardened the application by implementing input canonicalization, role-based access control (RBAC), and secure session management.}
+      \resumeItem{Designed log integrity verification and tamper-detection mechanisms to ensure audit trail reliability.}
+      \resumeItem{Delivered a professional security assessment report with risk-prioritized remediation recommendations.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Container Vulnerability Scanner} $|$ \emph{Python, Flask, Docker, Terraform, Shell, Trivy}}{\href{https://github.com/ahmed230104036/Container-Vulnerability-Scanner}{\faGithub\ GitHub}}
+    \resumeItemListStart
+      \resumeItem{Developed an automated Docker image scanning platform leveraging Trivy for CVE detection and severity classification.}
+      \resumeItem{Provisioned infrastructure with Terraform and orchestrated deployment pipelines via Shell scripts.}
+      \resumeItem{Built a web-based dashboard (Flask) for real-time CVE severity visualization and remediation guidance.}
+      \resumeItem{Containerized the entire scanning stack with multi-stage Dockerfiles for reproducible security pipelines.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Campus Net Compiler} $|$ \emph{Python, VLSM, Jinja2, YAML}}{\href{https://github.com/ahmed230104036/Campus-Net-Compiler}{\faGithub\ GitHub}}
+    \resumeItemListStart
+      \resumeItem{Designed an automation engine that translates YAML campus blueprints into production-ready Cisco IOS configurations.}
+      \resumeItem{Implemented a VLSM calculator to derive optimal IP allocation across complex campus topologies.}
+      \resumeItem{Automated VLAN, routing protocol, and subnet configuration generation supporting multi-device deployments.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Digital Image Metadata Forensics Tool} $|$ \emph{Python, Pillow, Folium, Geopy}}{\href{https://github.com/ahmed230104036/Digital-Image-Metadata-Extraction-Geolocation-Analysis}{\faGithub\ GitHub}}
+    \resumeItemListStart
+      \resumeItem{Built a digital forensics tool for EXIF metadata extraction, revealing camera model, GPS coordinates, and timestamps.}
+      \resumeItem{Automated GPS-to-map rendering using Folium to generate interactive geolocation intelligence reports.}
+      \resumeItem{Implemented metadata tampering detection by analyzing integrity and stripping patterns across image samples.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{IT Resilience \& Vendor Risk Assessment} $|$ \emph{Security Assessment, BCP/DR, HTML}}{\href{https://github.com/ahmed230104036/IT-Building-Resilience-Vendor-Risk-Assessment}{\faGithub\ GitHub}}
+    \resumeItemListStart
+      \resumeItem{Conducted a comprehensive security assessment covering physical controls, vendor dependencies, and BCP/DR planning.}
+      \resumeItem{Evaluated third-party vendor risks and formulated mitigation strategies aligned with industry compliance frameworks.}
+      \resumeItem{Documented findings in a structured risk report addressing business continuity and disaster recovery readiness.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Network Security Engineer (Intern)}{Aug 2025 -- Sep 2025}
+    {National Telecommunication Institute (NTI) -- itida}{Remote}
+    \resumeItemListStart
+      \resumeItem{Monitored and secured network infrastructure by analyzing traffic patterns with Wireshark and security monitoring tools.}
+      \resumeItem{Identified anomalous traffic patterns and potential intrusion indicators to strengthen perimeter defenses.}
+      \resumeItem{Contributed to incident response procedures and authored documentation for network security events.}
+    \resumeItemListEnd
+  \resumeSubheading
+    {IT Intern}{Jul 2024}
+    {Redcon Construction}{Cairo, Egypt}
+    \resumeItemListStart
+      \resumeItem{Maintained IT infrastructure including network device configuration, troubleshooting, and endpoint support.}
+      \resumeItem{Gained hands-on experience with enterprise systems administration, Active Directory, and office networking.}
+    \resumeItemListEnd
+  \resumeSubheading
+    {Cybersecurity Team Member (Volunteer)}{Dec 2023 -- Mar 2024}
+    {Cybersecurity Club, El Sewedy University}{Cairo, Egypt}
+    \resumeItemListStart
+      \resumeItem{Led workshops on network packet analysis using Wireshark and web application security fundamentals.}
+      \resumeItem{Mentored junior students in Linux command-line proficiency and ethical hacking methodologies.}
+      \resumeItem{Facilitated CTF preparation sessions covering OSINT, cryptography, and web exploitation techniques.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: Python, PHP, JavaScript, SQL, Bash/Shell} \\
+     \textbf{Web Technologies}{: HTML, CSS, React.js, Node.js, Flask, Laravel, Django} \\
+     \textbf{Cybersecurity Tools}{: Wireshark, Burp Suite, Nmap, Metasploit, Trivy, OSSEC, ModSecurity, Autopsy} \\
+     \textbf{SIEM \& Log Analysis}{: ELK Stack (Elasticsearch, Logstash, Kibana), GoAccess} \\
+     \textbf{DevOps \& Cloud}{: Docker, Terraform, GitHub Actions, VMware} \\
+     \textbf{Data Science}{: Scikit-Learn, Pandas, Matplotlib, Tableau, Excel, Data Modeling} \\
+     \textbf{Networking}{: Subnetting, VLANs, OSPF, EIGRP, RIPv2, VLSM, Cisco Packet Tracer, WLAN Security} \\
+     \textbf{Operating Systems}{: Kali Linux, Red Hat / RHEL, Ubuntu, Windows Server} \\
+     \textbf{Security Concepts}{: Zero Trust, OWASP Top 10, CVSS, Penetration Testing, Ethical Hacking, Digital Forensics, DevSecOps, BCP/DR, Endpoint Security, SOC / Blue Team, IoT Security} \\
+    }}
+\end{itemize}
+
+%-----------CERTIFICATIONS-----------
+\section{Certifications}
+\begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Cisco Networking Academy} -- Ethical Hacker \textit{(Jun 2026)} · Endpoint Security \textit{(Jul 2026)} · Data Science Essentials with Python \textit{(Jul 2026)} · Data Analytics Essentials \textit{(Jul 2026)} · Networking Basics \textit{(Jun 2026)} · Network Addressing \& Basic Troubleshooting \textit{(May 2026)} · Introduction to IoT \& Digital Transformation \textit{(Jun 2026)} · Introduction to Cybersecurity \textit{(May 2024)} \\[3pt]
+     \textbf{Huawei ICT Academy} -- HCIA-Data Communications \textit{(Sep 2025)} · 5G Basics \textit{(May 2026)} \\[3pt]
+     \textbf{NTI / itida} -- Network Security Training Certificate \textit{(Sep 2025)} \\[3pt]
+     \textbf{McKinsey \& Company} -- Forward Program \textit{(Jun 2026)} \\
+    }}
+\end{itemize}
+
+%-----------SOFT SKILLS-----------
+\section{Soft Skills}
+Problem Solving \quad | \quad Analytical Thinking \quad | \quad Communication \quad | \quad Teamwork \quad | \quad Adaptability \quad | \quad Attention to Detail
+
+\end{document}

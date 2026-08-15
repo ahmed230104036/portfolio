@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 — Access Denied | Target Not Found | Ahmed Selmy</title>
+  <meta name="robots" content="noindex, follow">
+  <meta name="theme-color" content="#0a0a0f">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛡️</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    .error-container {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      position: relative;
+      z-index: 10;
+      text-align: center;
+    }
+    .error-code {
+      font-family: var(--font-mono);
+      font-size: clamp(5rem, 15vw, 10rem);
+      font-weight: 800;
+      line-height: 1;
+      background: linear-gradient(135deg, var(--accent-pink), var(--accent-cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 1rem;
+      filter: drop-shadow(0 0 35px rgba(255, 45, 149, 0.4));
+      animation: glitch 1.2s ease-in-out infinite alternate;
+    }
+    .error-terminal {
+      max-width: 600px;
+      width: 100%;
+      background: rgba(14, 16, 26, 0.85);
+      border: 1px solid rgba(255, 45, 149, 0.3);
+      box-shadow: 0 10px 40px rgba(0, 0, 0, 0.8), 0 0 30px rgba(255, 45, 149, 0.15);
+      border-radius: var(--radius);
+      padding: 1.8rem;
+      font-family: var(--font-mono);
+      text-align: left;
+      margin-bottom: 2rem;
+      backdrop-filter: blur(15px);
+    }
+    .error-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 1.2rem;
+      padding-bottom: 0.8rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    .error-line {
+      margin-bottom: 0.6rem;
+      font-size: 0.92rem;
+      line-height: 1.6;
+    }
+    .error-line .alert { color: var(--accent-pink); font-weight: 600; }
+    .error-line .info { color: var(--text-secondary); }
+    .error-actions {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Ambient Background -->
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-purple" aria-hidden="true"></div>
+  <div class="bg-orb bg-orb-cyan" aria-hidden="true"></div>
+  <div class="bg-scanlines" aria-hidden="true"></div>
+
+  <div class="error-container">
+    <div class="error-code">404</div>
+
+    <div class="error-terminal">
+      <div class="error-header">
+        <div class="terminal-dot red"></div>
+        <div class="terminal-dot yellow"></div>
+        <div class="terminal-dot green"></div>
+        <span>security-kernel@selmy-gateway:~# status</span>
+      </div>
+      <div class="error-line">
+        <span style="color:var(--accent-green);">&gt; scan_route:</span> <span class="alert">STATUS_404_TARGET_NOT_FOUND</span>
+      </div>
+      <div class="error-line">
+        <span class="info">&gt; Error details: The requested URL endpoint does not exist on this cluster node or has been quarantined by ACL policies.</span>
+      </div>
+      <div class="error-line">
+        <span style="color:var(--accent-cyan);">&gt; Recommended action:</span> <span style="color:var(--text-primary);">Reroute back to Base Station (Home).</span>
+      </div>
+    </div>
+
+    <div class="error-actions">
+      <a href="/" class="btn btn-primary"><i class="fas fa-arrow-left"></i> Return to Base Station</a>
+      <a href="/#projects" class="btn btn-secondary"><i class="fas fa-shield-halved"></i> Explore Projects</a>
+      <a href="assets/Ahmed_Selmy_CV.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-download"><i class="fas fa-file-pdf"></i> View Resume</a>
+    </div>
+  </div>
+
+</body>
+</html>
