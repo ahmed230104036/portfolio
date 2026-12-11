@@ -1187,7 +1187,7 @@ a, button, .btn, .project-card, .skill-badge, .social-link, .filter-btn, .fx-btn
   color: var(--text-muted);
   font-size: 1rem;
   display: flex; align-items: center; justify-content: center;
-  cursor: none;
+  cursor: pointer;
   transition: all 0.25s ease;
 }
 .fx-btn:hover {
@@ -1418,11 +1418,16 @@ body.low-power *::after {
 }
 .about-bottom {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(4, 1fr);
   gap: 1.5rem;
+}
+@media (max-width: 992px) {
+  .about-bottom { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 768px) {
   .about-top { flex-direction: column; text-align: center; }
+}
+@media (max-width: 520px) {
   .about-bottom { grid-template-columns: 1fr; }
 }
 
@@ -1582,13 +1587,68 @@ textarea.form-control {
   border: 1px solid var(--accent-cyan);
   padding: 8px 16px;
   border-radius: 20px;
-  cursor: none;
+  cursor: pointer;
   transition: var(--transition);
 }
 .cert-view-btn:hover {
   background: var(--accent-cyan);
   color: #000;
   box-shadow: 0 0 20px var(--accent-cyan);
+}
+
+/* ---- Project Key Impact & Flagship Cert Badges ---- */
+.project-impact {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  line-height: 1.45;
+  color: var(--accent-green);
+  background: rgba(57, 255, 20, 0.05);
+  border-left: 2px solid var(--accent-green);
+  padding: 7px 11px;
+  border-radius: 0 8px 8px 0;
+  margin-bottom: 1.1rem;
+}
+.project-impact i {
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.cert-card.cert-featured {
+  border-color: rgba(0, 245, 255, 0.32);
+  background: linear-gradient(145deg, rgba(0, 245, 255, 0.05), rgba(18, 18, 30, 0.55));
+}
+.cert-flagship {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--accent-cyan);
+  background: rgba(0, 245, 255, 0.09);
+  border: 1px solid rgba(0, 245, 255, 0.28);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 0.65rem;
+}
+.cert-flagship i {
+  color: #febc2e;
+  font-size: 0.65rem;
+}
+.cert-card.cert-collapsed {
+  display: none;
+}
+.certs-toggle-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 2.2rem;
+}
+.certs-toggle-wrap.hidden-toggle {
+  display: none;
 }
 
 /* ========================================

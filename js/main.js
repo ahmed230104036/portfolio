@@ -283,29 +283,64 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
-  // ---- Certification Filters ----
+  // ---- Certification Filters & Smart Top-9 Toggle ----
   const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
-  const certCards = document.querySelectorAll('.cert-card');
+  const certCards = Array.from(document.querySelectorAll('.cert-card'));
+  const certsToggleBtn = document.getElementById('certs-toggle-btn');
+  const certsToggleWrap = document.getElementById('certs-toggle-wrap');
+  const INITIAL_VISIBLE_CERTS = 9;
+  let certsExpanded = false;
+  let currentCertFilter = 'all';
+
+  function applyCertVisibility() {
+    certCards.forEach((card, idx) => {
+      if (currentCertFilter === 'all') {
+        card.classList.remove('hidden-filter');
+        if (!certsExpanded && idx >= INITIAL_VISIBLE_CERTS) {
+          card.classList.add('cert-collapsed');
+        } else {
+          card.classList.remove('cert-collapsed');
+          card.classList.add('visible');
+        }
+      } else {
+        card.classList.remove('cert-collapsed');
+        const categories = (card.getAttribute('data-cert-category') || '').split(' ');
+        if (categories.includes(currentCertFilter)) {
+          card.classList.remove('hidden-filter');
+          card.classList.add('visible');
+        } else {
+          card.classList.add('hidden-filter');
+        }
+      }
+    });
+
+    if (certsToggleWrap && certsToggleBtn) {
+      if (currentCertFilter === 'all' && certCards.length > INITIAL_VISIBLE_CERTS) {
+        certsToggleWrap.classList.remove('hidden-toggle');
+        certsToggleBtn.innerHTML = certsExpanded
+          ? '<i class="fas fa-chevron-up"></i> Show Top 9 Certifications Only'
+          : `<i class="fas fa-chevron-down"></i> Show All ${certCards.length} Certifications (30 Credentials)`;
+      } else {
+        certsToggleWrap.classList.add('hidden-toggle');
+      }
+    }
+  }
+
+  applyCertVisibility();
+
+  if (certsToggleBtn) {
+    certsToggleBtn.addEventListener('click', () => {
+      certsExpanded = !certsExpanded;
+      applyCertVisibility();
+    });
+  }
 
   certFilterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       certFilterBtns.forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-
-      const filterValue = btn.getAttribute('data-cert-filter');
-
-      certCards.forEach(card => {
-        if (filterValue === 'all') {
-          card.classList.remove('hidden-filter');
-        } else {
-          const categories = (card.getAttribute('data-cert-category') || '').split(' ');
-          if (categories.includes(filterValue)) {
-            card.classList.remove('hidden-filter');
-          } else {
-            card.classList.add('hidden-filter');
-          }
-        }
-      });
+      currentCertFilter = btn.getAttribute('data-cert-filter') || 'all';
+      applyCertVisibility();
     });
   });
 
