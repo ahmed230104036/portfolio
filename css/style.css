@@ -1319,7 +1319,8 @@ body.low-power *::after {
   gap: 0.7rem;
   margin-bottom: 2.5rem;
 }
-.filter-btn {
+.filter-btn,
+.cert-filter-btn {
   padding: 8px 20px;
   border-radius: 20px;
   font-family: var(--font-mono);
@@ -1327,20 +1328,23 @@ body.low-power *::after {
   background: transparent;
   border: 1px solid rgba(255,255,255,0.1);
   color: var(--text-secondary);
-  cursor: none;
+  cursor: pointer;
   transition: var(--transition);
 }
-.filter-btn:hover {
+.filter-btn:hover,
+.cert-filter-btn:hover {
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
 }
-.filter-btn.active {
+.filter-btn.active,
+.cert-filter-btn.active {
   background: rgba(0, 245, 255, 0.1);
   border-color: var(--accent-cyan);
   color: var(--accent-cyan);
   box-shadow: 0 0 15px rgba(0, 245, 255, 0.15);
 }
-.project-card.hidden-filter {
+.project-card.hidden-filter,
+.cert-card.hidden-filter {
   display: none;
 }
 

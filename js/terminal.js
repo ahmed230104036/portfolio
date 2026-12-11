@@ -11,7 +11,7 @@ function initTerminal() {
     { prompt: '$ ', command: 'cat location.txt', delay: 80 },
     { output: 'Cairo, Egypt 🇪🇬', delay: 40 },
     { prompt: '$ ', command: 'ls skills/', delay: 80 },
-    { output: 'pentesting/  networking/  devops/  forensics/', delay: 40 }
+    { output: 'pentesting/  soc-siem/  netsec/  devsecops/  iot-plc/', delay: 40 }
   ];
 
   const container = document.getElementById('terminal-body');
@@ -79,7 +79,7 @@ function initTerminal() {
 function startInteractive(container) {
   const hint = document.createElement('div');
   hint.className = 'terminal-line terminal-hint';
-  hint.innerHTML = '<span class="output">Type <b>help</b> to explore. Try: about · projects · skills · contact</span>';
+  hint.innerHTML = '<span class="output">Type <b>help</b> to explore. Try: about · skills · certs · projects · cv · contact</span>';
   container.appendChild(hint);
   showPrompt(container);
 }
@@ -125,16 +125,23 @@ function runCommand(raw, container) {
     help: 'Available commands:<br>' +
       '&nbsp;<b>about</b> &nbsp; &nbsp;- who I am<br>' +
       '&nbsp;<b>skills</b> &nbsp;- my technical stack<br>' +
+      '&nbsp;<b>certs</b> &nbsp; - flagship certifications<br>' +
       '&nbsp;<b>projects</b> - featured work<br>' +
       '&nbsp;<b>cv</b> &nbsp; &nbsp; &nbsp; - download my CV / Resume (PDF)<br>' +
       '&nbsp;<b>contact</b> &nbsp;- how to reach me<br>' +
       '&nbsp;<b>social</b> &nbsp;- my profiles<br>' +
       '&nbsp;<b>clear</b> &nbsp; - clear the screen',
-    about: 'Ahmed Selmy — Cybersecurity &amp; Network Engineering student based in Cairo, Egypt. ' +
-      'Focused on penetration testing, secure web development, network security and digital forensics.',
+    about: 'Ahmed Selmy — Cybersecurity &amp; Network Engineer based in Cairo, Egypt. ' +
+      'Certified in Google Cybersecurity, CEH v12, and Huawei HCIA-Security V4.0 &amp; HCIA-AI V4.0. ' +
+      'Experienced across network security (NTI), IoT &amp; industrial automation (Conclouds), and DevSecOps.',
     whoami: 'ahmed_selmy',
-    skills: 'Pen Testing · Network Security · Zero Trust · OWASP Top 10 · Digital Forensics · ' +
-      'DevSecOps · Incident Response · Python · Linux',
+    skills: 'Penetration Testing (CEH v12) · SOC &amp; SIEM (ELK / Suricata) · Network Security (HCIA-Security) · ' +
+      'Zero Trust (FIDO2/TOTP) · IoT &amp; PLC Automation · DevSecOps (Docker/Terraform/Trivy) · Python · Linux',
+    certs: '• Google Cybersecurity Professional Certificate (8-Course Specialization)<br>' +
+      '• Certified Ethical Hacker (CEH) v12 Specialization — Packt<br>' +
+      '• Huawei HCIA-Security V4.0 · HCIA-AI V4.0 · HCIA-Datacom<br>' +
+      '• WSTYM Certified Administrator (WCA) &amp; Conclouds CIS (IoT &amp; AI)<br>' +
+      '• Cisco Ethical Hacker · Endpoint Security · NTI Network Security &amp; AI',
     projects: '01. Zero-Trust Authentication Platform<br>' +
       '02. Campus Network Compiler<br>' +
       '03. Smart Parking Finder (AI)<br>' +
@@ -148,7 +155,7 @@ function runCommand(raw, container) {
     date: new Date().toString(),
     banner: '&lt;A.Selmy/&gt; — secure systems, one commit at a time.',
     sudo: '<span class="term-error">[sudo] password for guest: </span> nice try 😏 — permission denied.',
-    ls: 'about  skills  projects  cv  contact  social',
+    ls: 'about  skills  certs  projects  cv  contact  social',
     pwd: '/home/ahmed/portfolio'
   };
 

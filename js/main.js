@@ -71,7 +71,7 @@ document.addEventListener('DOMContentLoaded', () => {
     animateFollower();
 
     // Scale effect on interactive elements
-    document.querySelectorAll('a, button, .btn, .project-card, .skill-badge, .social-link, .cert-card, .filter-btn, .nav-cv-btn').forEach(el => {
+    document.querySelectorAll('a, button, .btn, .project-card, .skill-badge, .social-link, .cert-card, .filter-btn, .cert-filter-btn, .nav-cv-btn').forEach(el => {
       el.addEventListener('mouseenter', () => {
         cursor.classList.add('active');
         follower.style.borderColor = 'rgba(0, 245, 255, 0.8)';
@@ -283,6 +283,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   });
 
+  // ---- Certification Filters ----
+  const certFilterBtns = document.querySelectorAll('.cert-filter-btn');
+  const certCards = document.querySelectorAll('.cert-card');
+
+  certFilterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      certFilterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      const filterValue = btn.getAttribute('data-cert-filter');
+
+      certCards.forEach(card => {
+        if (filterValue === 'all') {
+          card.classList.remove('hidden-filter');
+        } else {
+          const categories = (card.getAttribute('data-cert-category') || '').split(' ');
+          if (categories.includes(filterValue)) {
+            card.classList.remove('hidden-filter');
+          } else {
+            card.classList.add('hidden-filter');
+          }
+        }
+      });
+    });
+  });
+
   // ---- Magnetic Buttons ----
   if (window.innerWidth > 768) {
     document.querySelectorAll('.magnetic').forEach(el => {
@@ -302,11 +328,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const roleRotator = document.getElementById('role-rotator');
   if (roleRotator) {
     const roles = [
-      'Penetration Tester',
-      'Network Security Engineer',
-      'DevSecOps Enthusiast',
-      'Digital Forensics Analyst',
-      'Secure Web Developer'
+      'Cybersecurity & Network Engineer',
+      'Penetration Tester (CEH v12)',
+      'SOC & SIEM Analyst',
+      'DevSecOps Engineer',
+      'IoT & Security Automation'
     ];
     let rIndex = 0, cIndex = 0, deleting = false;
     function typeRole() {
