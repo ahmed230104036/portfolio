@@ -142,10 +142,10 @@ function runCommand(raw, container) {
       '• Huawei HCIA-Security V4.0 · HCIA-AI V4.0 · HCIA-Datacom<br>' +
       '• WSTYM Certified Administrator (WCA) &amp; Conclouds CIS (IoT &amp; AI)<br>' +
       '• Cisco Ethical Hacker · Endpoint Security · NTI Network Security &amp; AI',
-    projects: '01. Zero-Trust Authentication Platform<br>' +
-      '02. Campus Network Compiler<br>' +
-      '03. Smart Parking Finder (AI)<br>' +
-      '04. MeshZone · Container Scanner · Forensics Toolkit<br>' +
+    projects: '01. BankGuard AI — Phishing &amp; URL Detector (LightGBM/SHAP)<br>' +
+      '02. SecureShop — Hardened E-Commerce (16 Security Domains)<br>' +
+      '03. Zero-Trust Authentication Platform (FIDO2 + ML)<br>' +
+      '04. Container Scanner · Campus Net Compiler · Pentest Lab<br>' +
       '<span style="color:var(--text-muted)">→ scroll to the Projects section for details &amp; GitHub links</span>',
     cv: '📄 <a href="assets/Ahmed_Selmy_CV.pdf" download="Ahmed_Selmy_CV.pdf" target="_blank" style="color:var(--accent-cyan);text-decoration:underline;">Click here to download Ahmed_Selmy_CV.pdf</a>',
     resume: '📄 <a href="assets/Ahmed_Selmy_CV.pdf" download="Ahmed_Selmy_CV.pdf" target="_blank" style="color:var(--accent-cyan);text-decoration:underline;">Click here to download Ahmed_Selmy_CV.pdf</a>',

@@ -175,7 +175,7 @@
 
       <div class="about-bottom reveal">
         <div class="stat-card">
-          <div class="stat-number" data-count="9" data-suffix="+">0</div>
+          <div class="stat-number" data-count="11" data-suffix="+">0</div>
           <div class="stat-label">Projects Built</div>
         </div>
         <div class="stat-card">
@@ -324,6 +324,43 @@
       <button class="filter-btn" data-filter="ai">🤖 AI / ML</button>
     </div>
     <div class="projects-grid">
+
+      <div class="project-card reveal delay-1" data-category="security ai">
+        <div class="project-banner banner-cyber"></div>
+        <div class="project-icon">🤖</div>
+        <h3 class="project-title">BankGuard AI — Phishing &amp; URL Detector</h3>
+        <p class="project-desc">Real-time pre-click phishing &amp; malicious URL detection system using 33 lexical, entropy, and host features, LightGBM, 1D Char-CNN, and an Email TF-IDF hybrid.</p>
+        <div class="project-impact"><i class="fas fa-bolt"></i> &lt;1 ms scoring · 0.9946 ROC-AUC · 98.76% recall · Live SHAP &amp; Chrome Ext.</div>
+        <div class="project-tags">
+          <span class="tag">Python</span>
+          <span class="tag">LightGBM</span>
+          <span class="tag">SHAP</span>
+          <span class="tag">Flask</span>
+          <span class="tag">Chrome Ext</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/AI-Phishing-and-Malicious-URL-Detector" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-python"></span> Python</span>
+        </div>
+      </div>
+
+      <div class="project-card reveal delay-1" data-category="security webdev">
+        <div class="project-banner banner-purple"></div>
+        <div class="project-icon">🔐</div>
+        <h3 class="project-title">SecureShop — Hardened E-Commerce</h3>
+        <p class="project-desc">Production-hardened e-commerce platform implementing defense-in-depth across 16 security domains: 6-model Zero-Trust AuthZ, FIDO2 passkeys, SAML 2.0 SSO, and JWT.</p>
+        <div class="project-impact"><i class="fas fa-bolt"></i> 0 Bandit issues · 0 Semgrep hits · 0 pip-audit CVEs · OWASP ZAP hardened</div>
+        <div class="project-tags">
+          <span class="tag">Flask</span>
+          <span class="tag">FIDO2 / SAML 2.0</span>
+          <span class="tag">Zero-Trust AuthZ</span>
+          <span class="tag">Docker</span>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:space-between;">
+          <a href="https://github.com/ahmed230104036/SecureShop" target="_blank" rel="noopener noreferrer" class="project-link"><i class="fab fa-github"></i> View on GitHub</a>
+          <span class="lang-badge"><span class="lang-dot lang-python"></span> Python</span>
+        </div>
+      </div>
 
       <div class="project-card reveal delay-1" data-category="security">
         <div class="project-banner banner-purple"></div>
@@ -481,12 +518,14 @@
         <div class="skill-items">
           <span class="skill-badge">Penetration Testing (CEH v12)</span>
           <span class="skill-badge">OWASP Top 10</span>
+          <span class="skill-badge">OWASP ZAP</span>
           <span class="skill-badge">Burp Suite</span>
           <span class="skill-badge">Nmap</span>
           <span class="skill-badge">Metasploit</span>
+          <span class="skill-badge">Semgrep (SAST)</span>
+          <span class="skill-badge">Bandit &amp; pip-audit</span>
           <span class="skill-badge">Trivy</span>
           <span class="skill-badge">Reconnaissance &amp; OSINT</span>
-          <span class="skill-badge">Web App Exploitation</span>
           <span class="skill-badge">Malware Analysis</span>
           <span class="skill-badge">Applied Cryptography</span>
           <span class="skill-badge">CVSS v3</span>
@@ -547,10 +586,11 @@
         <div class="skill-cat-title"><i class="fas fa-lock"></i> Zero Trust, Governance &amp; Risk</div>
         <div class="skill-items">
           <span class="skill-badge">Zero Trust Architecture</span>
-          <span class="skill-badge">FIDO2 / WebAuthn</span>
+          <span class="skill-badge">6-Model AuthZ (RBAC/ABAC/ReBAC)</span>
+          <span class="skill-badge">FIDO2 / Ed25519 Passkeys</span>
+          <span class="skill-badge">SAML 2.0 SSO &amp; JWT</span>
           <span class="skill-badge">TOTP MFA</span>
           <span class="skill-badge">Behavioral Biometrics</span>
-          <span class="skill-badge">RBAC</span>
           <span class="skill-badge">NIST CSF &amp; RMF</span>
           <span class="skill-badge">Endpoint Hardening</span>
           <span class="skill-badge">Third-Party Risk (TPRM)</span>
@@ -594,7 +634,10 @@
       <div class="skill-category reveal">
         <div class="skill-cat-title"><i class="fas fa-brain"></i> AI, ML &amp; Security Analytics</div>
         <div class="skill-items">
+          <span class="skill-badge">LightGBM</span>
           <span class="skill-badge">Scikit-Learn</span>
+          <span class="skill-badge">1D Char-CNN</span>
+          <span class="skill-badge">SHAP Explainability</span>
           <span class="skill-badge">Pandas</span>
           <span class="skill-badge">Matplotlib</span>
           <span class="skill-badge">Anomaly Detection (Isolation Forest)</span>

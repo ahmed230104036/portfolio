@@ -141,22 +141,34 @@ Cybersecurity and Network Engineering undergraduate with hands-on internship exp
 \resumeSubHeadingListStart
 
   \resumeProjectHeading
+    {\textbf{BankGuard AI -- Phishing \& Malicious URL Detector} $|$ \emph{Python, LightGBM, Char-CNN, SHAP, Flask, Chrome Ext.}}{\href{https://github.com/ahmed230104036/AI-Phishing-and-Malicious-URL-Detector}{\faGithub\ GitHub}}
+    \resumeItemListStart
+      \resumeItem{Engineered an end-to-end pre-click phishing detection pipeline scoring URLs in \textbf{$<$1~ms} using 33 deterministic lexical, entropy, and host features (\textbf{LightGBM ROC-AUC: 0.9946}, 1D Char-CNN: 0.9962) plus an Email TF-IDF hybrid (\textbf{F1: 0.9748}).}
+      \resumeItem{Implemented cost-optimal thresholding (\textbf{98.76\% recall}), adversarial hardening, live \textbf{SHAP} explainability, a Flask/Streamlit enterprise console, and a Manifest V3 Chrome Extension.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{SecureShop -- Hardened E-Commerce \& Zero-Trust AuthZ} $|$ \emph{Python, Flask, FIDO2, SAML 2.0, JWT, Docker}}{\href{https://github.com/ahmed230104036/SecureShop}{\faGithub\ GitHub}}
+    \resumeItemListStart
+      \resumeItem{Architected defense-in-depth security controls across \textbf{16 domains (SC-01--SC-16)}, including server-authoritative pricing, cryptographic checkout FSM, IDOR guards, and a \textbf{6-model Zero-Trust AuthZ engine} (DAC, MAC, RBAC+SoD, ABAC, PBAC, ReBAC).}
+      \resumeItem{Integrated FIDO2/Ed25519 passkeys, RSA-2048 SAML 2.0 SSO, pinned HS256 JWT with JTI revocation, and achieved \textbf{0 Bandit issues, 0 Semgrep hits, and 0 pip-audit CVEs} with full OWASP ZAP headers.}
+    \resumeItemListEnd
+
+  \newpage
+
+  \resumeProjectHeading
     {\textbf{Zero-Trust Authentication Platform} $|$ \emph{Python, Flask, Scikit-Learn, FIDO2/WebAuthn, TOTP}}{\href{https://github.com/ahmed230104036/Zero-Trust-Authentication-Platform}{\faGithub\ GitHub}}
     \resumeItemListStart
       \resumeItem{Architected a \textbf{4-layer} continuous authentication pipeline enforcing Zero Trust verification across 100\% of session and access requests.}
-      \resumeItem{Integrated TOTP MFA and phishing-resistant FIDO2/WebAuthn hardware/biometric keys to eliminate password-replay and credential-stuffing attack vectors.}
-      \resumeItem{Engineered a passive keystroke-dynamics behavioral biometrics engine paired with an Isolation Forest ML model for real-time login anomaly scoring.}
+      \resumeItem{Integrated TOTP MFA and phishing-resistant FIDO2/WebAuthn hardware/biometric keys with passive keystroke-dynamics behavioral biometrics and an Isolation Forest ML anomaly-scoring model.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{Penetration Testing \& Hardening -- Web Threat Monitoring} $|$ \emph{Laravel, PHP, ELK Stack, CVSS v3}}{\href{https://github.com/ahmed230104036/Penetration-Testing-and-Hardening-of-a-Web-Based-Threat-Monitoring-Platform}{\faGithub\ GitHub}}
     \resumeItemListStart
       \resumeItem{Executed a full-scope penetration test across \textbf{OWASP Top~10} categories on a Laravel threat-monitoring platform, scoring all findings using \textbf{CVSS v3}.}
-      \resumeItem{Remediated injection, broken-access, and session flaws via strict input canonicalization, granular RBAC enforcement, and tamper-evident ELK audit logging.}
-      \resumeItem{Delivered an executive and technical penetration testing report detailing proof-of-concept exploits and risk-prioritized remediation controls.}
+      \resumeItem{Remediated injection, broken-access, and session flaws via strict input canonicalization, granular RBAC enforcement, tamper-evident ELK audit logging, and a risk-prioritized remediation report.}
     \resumeItemListEnd
-
-  \newpage
 
   \resumeProjectHeading
     {\textbf{Container Vulnerability Scanner} $|$ \emph{Python, Flask, Docker, Terraform, Shell, Trivy}}{\href{https://github.com/ahmed230104036/Container-Vulnerability-Scanner}{\faGithub\ GitHub}}
@@ -172,32 +184,18 @@ Cybersecurity and Network Engineering undergraduate with hands-on internship exp
       \resumeItem{Automated optimal VLSM IP subnetting, VLAN segmentation, and multi-router routing protocol generation across enterprise topologies.}
     \resumeItemListEnd
 
-  \resumeProjectHeading
-    {\textbf{Digital Image Metadata Forensics Tool} $|$ \emph{Python, Pillow, Folium, Geopy}}{\href{https://github.com/ahmed230104036/Digital-Image-Metadata-Extraction-Geolocation-Analysis}{\faGithub\ GitHub}}
-    \resumeItemListStart
-      \resumeItem{Built an automated digital forensics pipeline extracting EXIF device fingerprints, timestamps, and GPS coordinates across batch evidentiary images.}
-      \resumeItem{Automated interactive Folium geospatial intelligence mapping and implemented metadata-stripping and tampering integrity detection.}
-    \resumeItemListEnd
-
-  \resumeProjectHeading
-    {\textbf{IT Resilience \& Vendor Risk Assessment} $|$ \emph{TPRM, BCP/DR, NIST Compliance}}{\href{https://github.com/ahmed230104036/IT-Building-Resilience-Vendor-Risk-Assessment}{\faGithub\ GitHub}}
-    \resumeItemListStart
-      \resumeItem{Executed a multi-domain enterprise security and Third-Party Risk Management (TPRM) audit evaluating physical controls, vendor SLAs, and compliance posture.}
-      \resumeItem{Formulated a risk-prioritized mitigation matrix and authored NIST-aligned Business Continuity and Disaster Recovery (BCP/DR) readiness plans.}
-    \resumeItemListEnd
-
 \resumeSubHeadingListEnd
 
 %-----------TECHNICAL SKILLS-----------
 \section{Technical Skills}
 \begin{itemize}[leftmargin=0.15in, label={}]
     \small{\item{
-     \textbf{Offensive Security \& AppSec}{: Penetration Testing (CEH v12), OWASP Top 10, Burp Suite, Nmap, Metasploit, Trivy, Reconnaissance \& OSINT, Malware Analysis, Applied Cryptography, CVSS v3, Secure Auth (FIDO2/WebAuthn, TOTP, RBAC)} \\
+     \textbf{Offensive Security \& AppSec}{: Penetration Testing (CEH v12), OWASP Top 10, OWASP ZAP, Burp Suite, Nmap, Metasploit, Semgrep (SAST), Bandit, Trivy, pip-audit, Malware Analysis, Applied Cryptography, CVSS v3, AuthZ/AuthN (FIDO2/Ed25519, SAML 2.0, JWT, TOTP, RBAC)} \\
      \textbf{SOC, SIEM \& Incident Response}{: SIEM (ELK Stack -- Elasticsearch, Logstash, Kibana; Splunk/Chronicle Concepts), IDS/IPS (Suricata, OSSEC, ModSecurity WAF), Wireshark, tcpdump, GoAccess, Threat Hunting \& CTI, Digital Forensics (Autopsy), NIST CSF/RMF} \\
      \textbf{Network Engineering \& Security}{: Firewalls, IPsec/SSL VPN, ACLs, NAT, VLANs, OSPF, EIGRP, RIPv2, VLSM/Subnetting, TCP/IP, WLAN \& 5G Security, Cisco IOS \& Packet Tracer, Network Automation (YAML, Jinja2)} \\
      \textbf{IoT, OT \& Industrial Automation}{: PLC Programming, Industrial Control \& Sensor Interlocking, WSTYM IoT Platform, Telemetry \& Alarm Dashboards, IoT/OT Security} \\
      \textbf{Languages, DevSecOps \& Systems}{: Python (Security Automation), SQL, Bash/Shell, PHP (Laravel), JavaScript (React.js, Node.js), Flask, Django, Docker, Terraform, GitHub Actions (CI/CD), Kali Linux, RHEL, Ubuntu, Windows Server, Active Directory} \\
-     \textbf{AI, Machine Learning \& Analytics}{: Scikit-Learn, Pandas, Matplotlib, Anomaly Detection (Isolation Forest), Deep Learning Fundamentals (HCIA-AI), Exploratory Data Analysis (EDA), Tableau, Generative AI for SecOps} \\
+     \textbf{AI, Machine Learning \& Analytics}{: LightGBM, Scikit-Learn, 1D Char-CNN, SHAP Explainability, Pandas, Matplotlib, Anomaly Detection (Isolation Forest), Deep Learning (HCIA-AI), EDA, Tableau, Generative AI for SecOps} \\
     }}
 \end{itemize}
 
